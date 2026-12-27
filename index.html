@@ -20,17 +20,16 @@
       --accent: #3d4d57;
     }
     * { box-sizing: border-box; }
-    html {
-      overflow-y: scroll;
-      overflow-x: hidden;
-    }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 16px 14px calc(86px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
+    }
+    body {
+      padding: 16px 14px calc(96px + env(safe-area-inset-bottom));
     }
     .wrap { max-width: 560px; width: 100%; margin: 0 auto; display: grid; gap: 14px; min-width: 0; }
     .card {
@@ -53,13 +52,11 @@
       border-radius: 9px;
       background: var(--card);
       color: var(--ink);
-      transition: border-color .15s ease, background-color .15s ease;
     }
     input:focus, select:focus { outline: none; border-color: var(--accent); }
     button { cursor: pointer; }
     button:hover { background: var(--chip); }
     button.pri { background: var(--accent); color: #f8f7f5; border-color: var(--accent); }
-    button.pri:hover { background: #313f47; }
     .muted { color: var(--muted); font-size: 12px; }
     .slot { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
     .item {
@@ -86,7 +83,6 @@
       align-items: center;
       max-width: 100%;
     }
-    .chip:hover { border-color: #cbc7bf; }
     .chip-wrap {
       display: inline-flex;
       align-items: center;
@@ -99,7 +95,6 @@
     .chip-wrap.on { background: var(--accent); color: #f8f7f5; border-color: var(--accent); }
     .chip-btn { border: 0; background: transparent; color: inherit; padding: 5px 8px 5px 11px; font-size: 12px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .chip-act { border: 0; background: transparent; color: inherit; padding: 5px 6px; font-size: 11px; cursor: pointer; opacity: .72; flex-shrink: 0; }
-    .chip-act:hover { opacity: 1; background: transparent; }
     .tag-editor {
       border: 1px solid var(--line);
       border-radius: 12px;
@@ -111,20 +106,9 @@
       max-width: 100%;
       min-width: 0;
     }
-    #view-menu, #view-menu .card, #view-menu .row, #ing-list {
-      max-width: 100%;
-      min-width: 0;
-    }
-    #view-menu .row > input,
-    #view-menu .row > select {
-      min-width: 0;
-      max-width: 100%;
-    }
-    .tag-editor .row > input[type="number"],
-    .tag-editor .row > select {
-      flex: 1 1 64px;
-      width: auto !important;
-    }
+    #view-menu, #view-menu .card, #view-menu .row, #ing-list { max-width: 100%; min-width: 0; }
+    #view-menu .row > input, #view-menu .row > select { min-width: 0; max-width: 100%; }
+    .tag-editor .row > input[type="number"], .tag-editor .row > select { flex: 1 1 64px; width: auto !important; }
     .tag-row {
       width: 100%;
       max-width: 100%;
@@ -134,14 +118,7 @@
       margin-bottom: 6px;
       align-items: center;
     }
-    .tag-row input,
-    .tag-row select,
-    .tag-row button {
-      min-width: 0;
-      width: 100%;
-      padding: 6px 4px;
-      font-size: 12px;
-    }
+    .tag-row input, .tag-row select, .tag-row button { min-width: 0; width: 100%; padding: 6px 4px; font-size: 12px; }
     .kcal-sum {
       font-size: 11px;
       color: var(--muted);
@@ -154,15 +131,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .totals-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: var(--bg);
-      display: grid;
-      gap: 6px;
-    }
+    .totals-box { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); display: grid; gap: 6px; }
     .goal-box {
       margin-top: 10px;
       padding: 12px 14px;
@@ -176,65 +145,25 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .goal-box label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ok);
-    }
-    .goal-box input {
-      width: 112px;
-      padding: 9px 11px;
-      font-size: 15px;
-      font-weight: 600;
-      border-color: #9ec2b2;
-      background: var(--card);
-      color: var(--ink);
-    }
-    .skip-badge {
-      font-size: 12px;
-      color: var(--muted);
-      padding: 3px 10px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--bg);
-    }
+    .goal-box label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--ok); }
+    .goal-box input { width: 112px; padding: 9px 11px; font-size: 15px; font-weight: 600; border-color: #9ec2b2; background: var(--card); color: var(--ink); }
+    .skip-badge { font-size: 12px; color: var(--muted); padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
     .cal-dow { text-align: center; font-size: 11px; color: var(--muted); padding: 2px 0; }
-    .cal-day {
-      min-height: 48px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 5px 6px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-size: 12px;
-      background: var(--card);
-    }
+    .cal-day { min-height: 48px; border: 1px solid var(--line); border-radius: 10px; padding: 5px 6px; display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; background: var(--card); }
     .cal-day.empty { border-color: transparent; background: transparent; }
     .cal-day.ok { background: var(--ok-bg); border-color: #bfd7cc; color: var(--ok); font-weight: 600; }
     .cal-day.warn { background: var(--warn-bg); border-color: #e4c3bc; color: var(--warn); font-weight: 600; }
     .cal-day.today { outline: 2px solid var(--accent); outline-offset: -2px; }
     .cal-kcal { font-size: 10px; opacity: .88; }
-    .chart-wrap {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--bg);
-      padding: 8px;
-      margin-top: 10px;
-    }
+    .chart-wrap { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 8px; margin-top: 10px; }
     .chart-wrap svg { width: 100%; height: 180px; display: block; }
     .nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(252, 251, 249, 0.94);
-      backdrop-filter: blur(10px);
+      background: var(--card);
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: center;
@@ -262,10 +191,8 @@
         <h2 style="margin:0">Конструктор блюда</h2>
         <button id="cancel-edit" class="hidden">Отмена</button>
       </div>
-
       <div class="muted">Теги из МЕНЮ (клик — добавить/убрать)</div>
       <div class="chips" id="preset-chips"></div>
-
       <div class="tag-editor" id="tag-editor">
         <div class="row sp">
           <strong id="tag-editor-title" style="font-size:13px">Новый тег / продукт</strong>
@@ -275,38 +202,26 @@
           <input id="custom-tag" list="tag-suggestions" placeholder="Название (# или текст)" style="flex:1 1 120px" />
           <datalist id="tag-suggestions"></datalist>
           <input id="custom-amount" type="number" placeholder="г/мл" value="100" />
-          <select id="custom-unit">
-            <option value="г">г</option>
-            <option value="мл">мл</option>
-          </select>
+          <select id="custom-unit"><option value="г">г</option><option value="мл">мл</option></select>
           <input id="custom-kcal" type="number" placeholder="кк/100" />
           <button type="button" class="pri" id="add-custom-tag">+ Тег</button>
         </div>
       </div>
-
       <div class="row" style="margin-bottom:8px">
         <input id="r-name" placeholder="Название (УТРО КУРИЦА)" style="flex:1 1 180px" />
       </div>
-
       <div id="ing-list"></div>
-
       <div class="totals-box">
         <div class="row sp">
           <label class="muted">Порций <input id="r-servings" type="number" min="1" value="6" style="width:68px" /></label>
           <div id="r-totals" class="muted"></div>
         </div>
       </div>
-
       <div class="row" style="margin-top:8px">
         <button class="pri" id="save-recipe">Сохранить блюдо</button>
       </div>
     </div>
-
-    <div class="card">
-      <h2>Сохранённые блюда</h2>
-      <div id="recipes-list"></div>
-    </div>
-
+    <div class="card"><h2>Сохранённые блюда</h2><div id="recipes-list"></div></div>
     <div class="card">
       <h2>Вес и цель</h2>
       <div class="row">
@@ -316,7 +231,6 @@
       </div>
       <div id="weight-stats" class="muted" style="margin-top:8px"></div>
     </div>
-
     <div class="card">
       <h2>Бэкап</h2>
       <div class="row">
@@ -344,7 +258,6 @@
       <div class="cal-grid" id="cal-grid"></div>
       <div id="cal-balance" class="totals-box"></div>
     </div>
-
     <div class="card">
       <h2>График веса</h2>
       <div class="row">
@@ -367,7 +280,6 @@
 <script>
 const KEY = 'menu_tracker_state_v3';
 const todayKey = () => new Date().toISOString().slice(0, 10);
-
 const BASE_TAGS = [
   { name: 'курица', unit: 'г', kcal100: 110, defaultAmount: 900 },
   { name: 'фарш', unit: 'г', kcal100: 176, defaultAmount: 1000 },
@@ -385,7 +297,6 @@ const BASE_TAGS = [
   { name: 'картошка', unit: 'г', kcal100: 77, defaultAmount: 300 },
   { name: 'креветки', unit: 'г', kcal100: 90, defaultAmount: 200 }
 ];
-
 const defaultState = () => ({
   targetKcal: 1650,
   currentWeight: 80.0,
@@ -395,52 +306,26 @@ const defaultState = () => ({
   customTags: [],
   hiddenTags: [],
   recipes: [
-    {
-      id: 'menu_chicken_6',
-      name: 'УТРО КУРИЦА',
-      servings: 6,
-      ingredients: [
-        { name: 'курица', amount: 900, unit: 'г', kcal100: 110, p: 0, f: 0, c: 0 },
-        { name: 'брокколи', amount: 500, unit: 'г', kcal100: 30, p: 0, f: 0, c: 0 },
-        { name: 'гречка', amount: 200, unit: 'г', kcal100: 330, p: 0, f: 0, c: 0 }
-      ]
-    },
-    {
-      id: 'menu_mince_6',
-      name: 'УТРО ФАРШ',
-      servings: 6,
-      ingredients: [
-        { name: 'фарш', amount: 1000, unit: 'г', kcal100: 176, p: 0, f: 0, c: 0 },
-        { name: 'брокколи', amount: 500, unit: 'г', kcal100: 30, p: 0, f: 0, c: 0 },
-        { name: 'гречка', amount: 200, unit: 'г', kcal100: 330, p: 0, f: 0, c: 0 }
-      ]
-    },
-    {
-      id: 'menu_nuggets_4',
-      name: 'нагетсы',
-      servings: 4,
-      ingredients: [
-        { name: 'курица', amount: 900, unit: 'г', kcal100: 110, p: 0, f: 0, c: 0 },
-        { name: 'панко', amount: 60, unit: 'г', kcal100: 360, p: 0, f: 0, c: 0 },
-        { name: 'спрей-масло', amount: 5, unit: 'г', kcal100: 900, p: 0, f: 0, c: 0 }
-      ]
-    },
-    {
-      id: 'menu_cherry_1',
-      name: 'Черри (4 шт.)',
-      servings: 1,
-      ingredients: [{ name: 'черри', amount: 80, unit: 'г', kcal100: 18, p: 0, f: 0, c: 0 }]
-    },
-    {
-      id: 'menu_fish_1',
-      name: 'рыба',
-      servings: 1,
-      ingredients: [{ name: 'рыба', amount: 445, unit: 'г', kcal100: 80, p: 0, f: 0, c: 0 }]
-    }
+    { id: 'menu_chicken_6', name: 'УТРО КУРИЦА', servings: 6, ingredients: [
+      { name: 'курица', amount: 900, unit: 'г', kcal100: 110, p: 0, f: 0, c: 0 },
+      { name: 'брокколи', amount: 500, unit: 'г', kcal100: 30, p: 0, f: 0, c: 0 },
+      { name: 'гречка', amount: 200, unit: 'г', kcal100: 330, p: 0, f: 0, c: 0 }
+    ]},
+    { id: 'menu_mince_6', name: 'УТРО ФАРШ', servings: 6, ingredients: [
+      { name: 'фарш', amount: 1000, unit: 'г', kcal100: 176, p: 0, f: 0, c: 0 },
+      { name: 'брокколи', amount: 500, unit: 'г', kcal100: 30, p: 0, f: 0, c: 0 },
+      { name: 'гречка', amount: 200, unit: 'г', kcal100: 330, p: 0, f: 0, c: 0 }
+    ]},
+    { id: 'menu_nuggets_4', name: 'нагетсы', servings: 4, ingredients: [
+      { name: 'курица', amount: 900, unit: 'г', kcal100: 110, p: 0, f: 0, c: 0 },
+      { name: 'панко', amount: 60, unit: 'г', kcal100: 360, p: 0, f: 0, c: 0 },
+      { name: 'спрей-масло', amount: 5, unit: 'г', kcal100: 900, p: 0, f: 0, c: 0 }
+    ]},
+    { id: 'menu_cherry_1', name: 'Черри (4 шт.)', servings: 1, ingredients: [{ name: 'черри', amount: 80, unit: 'г', kcal100: 18, p: 0, f: 0, c: 0 }] },
+    { id: 'menu_fish_1', name: 'рыба', servings: 1, ingredients: [{ name: 'рыба', amount: 445, unit: 'г', kcal100: 80, p: 0, f: 0, c: 0 }] }
   ],
   days: { [todayKey()]: { slots: { Утро: [], Обед: [], Ужин: [] }, skipped: {}, extras: [] } }
 });
-
 let state = loadState();
 let editingRecipeId = null;
 let editingTagOriginal = null;
@@ -471,15 +356,9 @@ function ensureDay(d = todayKey()) {
   if (!state.days[d].skipped) state.days[d].skipped = {};
   return state.days[d];
 }
-function calcIngKcal(ing) {
-  return ((Number(ing.amount) || 0) / 100) * (Number(ing.kcal100) || 0);
-}
+function calcIngKcal(ing) { return ((Number(ing.amount) || 0) / 100) * (Number(ing.kcal100) || 0); }
 function calcRecipe(r) {
-  const sum = (r.ingredients || []).reduce((a, i) => {
-    a.amt += Number(i.amount) || 0;
-    a.kcal += calcIngKcal(i);
-    return a;
-  }, { amt: 0, kcal: 0 });
+  const sum = (r.ingredients || []).reduce((a, i) => { a.amt += Number(i.amount) || 0; a.kcal += calcIngKcal(i); return a; }, { amt: 0, kcal: 0 });
   const s = Math.max(1, Number(r.servings) || 1);
   return { total: sum, per: { amt: sum.amt / s, kcal: sum.kcal / s } };
 }
@@ -492,28 +371,23 @@ function dayKcal(d = todayKey()) {
       if (entry.type === 'recipe') {
         const r = state.recipes.find(x => x.id === entry.recipeId);
         if (r) total += calcRecipe(r).per.kcal * (Number(entry.mult) || 1);
-      } else {
-        total += Number(entry.kcal) || 0;
-      }
+      } else total += Number(entry.kcal) || 0;
     }
   }
   for (const ex of day.extras || []) {
     if (ex.recipeId) {
       const r = state.recipes.find(x => x.id === ex.recipeId);
       if (r) total += calcRecipe(r).per.kcal * (Number(ex.mult) || 1);
-    } else {
-      total += Number(ex.kcal) || 0;
-    }
+    } else total += Number(ex.kcal) || 0;
   }
   return Math.round(total);
 }
 function hasDayEntries(d) {
   const day = state.days[d];
   if (!day) return false;
-  const hasSlot = Object.values(day.slots || {}).some(slot => Array.isArray(slot) && slot.length > 0);
-  const hasSkipped = Object.values(day.skipped || {}).some(Boolean);
-  const hasExtras = Array.isArray(day.extras) && day.extras.length > 0;
-  return hasSlot || hasSkipped || hasExtras;
+  return Object.values(day.slots || {}).some(slot => Array.isArray(slot) && slot.length > 0)
+    || Object.values(day.skipped || {}).some(Boolean)
+    || (Array.isArray(day.extras) && day.extras.length > 0);
 }
 function calcStreak() {
   const keys = Object.keys(state.days).sort().reverse();
@@ -525,203 +399,68 @@ function calcStreak() {
   }
   return streak;
 }
-
 function renderDay() {
-  const d = todayKey();
-  const day = ensureDay(d);
-  const total = dayKcal(d);
-  const rem = state.targetKcal - total;
-  const hit = total <= state.targetKcal;
-  const streak = calcStreak();
-
-  const last7 = Array.from({ length: 7 }, (_, i) => {
-    const dt = new Date(); dt.setDate(dt.getDate() - (6 - i));
-    return dt.toISOString().slice(0, 10);
-  });
+  const d = todayKey(), day = ensureDay(d), total = dayKcal(d), rem = state.targetKcal - total, hit = total <= state.targetKcal, streak = calcStreak();
+  const last7 = Array.from({ length: 7 }, (_, i) => { const dt = new Date(); dt.setDate(dt.getDate() - (6 - i)); return dt.toISOString().slice(0, 10); });
   const sum7 = last7.reduce((a, k) => a + dayKcal(k), 0);
   const hits7 = last7.filter(k => hasDayEntries(k) && dayKcal(k) <= state.targetKcal).length;
   const diff7 = sum7 - state.targetKcal * 7;
-
-  const summaryHtml = `
-    <div class="row sp">
-      <strong>ИТОГИ · ${d}</strong>
-      <span class="${hit ? 'ok' : 'warn'}">${hit ? 'goal_hit: да' : 'перебор'}</span>
-    </div>
-    <div style="font-size:20px;font-weight:700;margin:4px 0">${total} / ${state.targetKcal} kcal · ост. ${rem}</div>
-    <div class="muted">🔥 ${streak} дн · неделя ${hits7}/7 · Σ ${sum7} kcal · ${diff7 <= 0 ? 'deficit ' + diff7 : 'surplus +' + diff7} · ${state.currentWeight} kg</div>
-  `;
+  const summaryHtml = `<div class="row sp"><strong>ИТОГИ · ${d}</strong><span class="${hit ? 'ok' : 'warn'}">${hit ? 'goal_hit: да' : 'перебор'}</span></div><div style="font-size:20px;font-weight:700;margin:4px 0">${total} / ${state.targetKcal} kcal · ост. ${rem}</div><div class="muted">🔥 ${streak} дн · неделя ${hits7}/7 · Σ ${sum7} kcal · ${diff7 <= 0 ? 'deficit ' + diff7 : 'surplus +' + diff7} · ${state.currentWeight} kg</div>`;
   document.getElementById('summary').innerHTML = summaryHtml;
   document.getElementById('summary-bottom').innerHTML = summaryHtml;
-
   const slotsHtml = ['Утро', 'Обед', 'Ужин'].map(slot => {
-    const entries = day.slots[slot] || [];
-    const isSkipped = Boolean(day.skipped[slot]);
+    const entries = day.slots[slot] || [], isSkipped = Boolean(day.skipped[slot]);
     const rows = entries.map((e, idx) => {
       let label = e.name, kcal = Number(e.kcal) || 0;
-      if (e.type === 'recipe') {
-        const r = state.recipes.find(x => x.id === e.recipeId);
-        label = r ? r.name : 'Блюдо';
-        kcal = r ? Math.round(calcRecipe(r).per.kcal * (Number(e.mult) || 1)) : 0;
-      }
+      if (e.type === 'recipe') { const r = state.recipes.find(x => x.id === e.recipeId); label = r ? r.name : 'Блюдо'; kcal = r ? Math.round(calcRecipe(r).per.kcal * (Number(e.mult) || 1)) : 0; }
       return `<div class="item"><span>${label}</span><span>${kcal} кк <button onclick="delEntry('${slot}',${idx})">×</button></span></div>`;
     }).join('');
-
-    const skippedHtml = isSkipped && !entries.length
-      ? `<div class="item"><span class="skip-badge">пропуск</span><button onclick="toggleSkip('${slot}')">×</button></div>`
-      : '';
-
-    return `
-      <div class="slot">
-        <div class="row sp">
-          <strong>${slot}</strong>
-          <button type="button" onclick="toggleSkip('${slot}')">${isSkipped ? 'Снять пропуск' : 'Пропуск'}</button>
-        </div>
-        ${rows || skippedHtml || '<div class="muted">пусто</div>'}
-        <div class="chips" style="margin-top:6px">
-          ${state.recipes.map(r => {
-            const kcal = Math.round(calcRecipe(r).per.kcal);
-            return `<button type="button" class="chip" onclick="addRecipeEntry('${slot}','${r.id}')">#${r.name} · ${kcal} кк</button>`;
-          }).join('')}
-        </div>
-      </div>
-    `;
+    const skippedHtml = isSkipped && !entries.length ? `<div class="item"><span class="skip-badge">пропуск</span><button onclick="toggleSkip('${slot}')">×</button></div>` : '';
+    return `<div class="slot"><div class="row sp"><strong>${slot}</strong><button type="button" onclick="toggleSkip('${slot}')">${isSkipped ? 'Снять пропуск' : 'Пропуск'}</button></div>${rows || skippedHtml || '<div class="muted">пусто</div>'}<div class="chips" style="margin-top:6px">${state.recipes.map(r => `<button type="button" class="chip" onclick="addRecipeEntry('${slot}','${r.id}')">#${r.name} · ${Math.round(calcRecipe(r).per.kcal)} кк</button>`).join('')}</div></div>`;
   }).join('');
-
   const exRows = day.extras.map((ex, i) => {
-    if (ex.recipeId) {
-      const r = state.recipes.find(x => x.id === ex.recipeId);
-      const label = r ? r.name : ex.name;
-      const kcal = r ? Math.round(calcRecipe(r).per.kcal * (Number(ex.mult) || 1)) : (Number(ex.kcal) || 0);
-      return `<div class="item"><span>⚡ #${label}</span><span>${kcal} кк <button onclick="delExtra(${i})">×</button></span></div>`;
-    }
-    return `<div class="item">
-      <span>⚡ ${ex.name}</span>
-      <span class="row">
-        <input type="number" value="${ex.kcal}" style="width:74px;padding:4px 6px" onchange="setExtraKcal(${i},this.value)" />
-        <span>кк</span>
-        <button onclick="delExtra(${i})">×</button>
-      </span>
-    </div>`;
+    if (ex.recipeId) { const r = state.recipes.find(x => x.id === ex.recipeId); return `<div class="item"><span>⚡ #${r ? r.name : ex.name}</span><span>${r ? Math.round(calcRecipe(r).per.kcal * (Number(ex.mult) || 1)) : (Number(ex.kcal) || 0)} кк <button onclick="delExtra(${i})">×</button></span></div>`; }
+    return `<div class="item"><span>⚡ ${ex.name}</span><span class="row"><input type="number" value="${ex.kcal}" style="width:74px;padding:4px 6px" onchange="setExtraKcal(${i},this.value)" /><span>кк</span><button onclick="delExtra(${i})">×</button></span></div>`;
   }).join('');
-
-  const extraRecipeChips = state.recipes.map(r => {
-    const kcal = Math.round(calcRecipe(r).per.kcal);
-    return `<button type="button" class="chip" onclick="addExtraRecipe('${r.id}')">#${r.name} · ${kcal} кк</button>`;
-  }).join('');
-
-  document.getElementById('slots').innerHTML = slotsHtml + `
-    <div class="slot">
-      <strong>Extra</strong>
-      ${exRows || '<div class="muted">нет extra</div>'}
-      <div class="chips" style="margin-top:6px">${extraRecipeChips}</div>
-      <div class="row" style="margin-top:6px">
-        <input id="ex-name" placeholder="" style="flex:1;min-width:110px" />
-        <input id="ex-kcal" type="number" placeholder="кк" style="width:76px" />
-        <button onclick="addExtra()">+ Extra</button>
-      </div>
-    </div>
-  `;
+  const extraRecipeChips = state.recipes.map(r => `<button type="button" class="chip" onclick="addExtraRecipe('${r.id}')">#${r.name} · ${Math.round(calcRecipe(r).per.kcal)} кк</button>`).join('');
+  document.getElementById('slots').innerHTML = slotsHtml + `<div class="slot"><strong>Extra</strong>${exRows || '<div class="muted">нет extra</div>'}<div class="chips" style="margin-top:6px">${extraRecipeChips}</div><div class="row" style="margin-top:6px"><input id="ex-name" placeholder="" style="flex:1;min-width:110px" /><input id="ex-kcal" type="number" placeholder="кк" style="width:76px" /><button onclick="addExtra()">+ Extra</button></div></div>`;
 }
-
 function renderStats() {
   const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
   document.getElementById('cal-title').textContent = `${monthNames[calMonth]} ${calYear}`;
   document.getElementById('cal-target-kcal').value = state.targetKcal;
-
-  const firstDay = new Date(calYear, calMonth, 1);
-  const startDow = (firstDay.getDay() + 6) % 7;
-  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-  const today = todayKey();
-
+  const firstDay = new Date(calYear, calMonth, 1), startDow = (firstDay.getDay() + 6) % 7, daysInMonth = new Date(calYear, calMonth + 1, 0).getDate(), today = todayKey();
   const dows = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d => `<div class="cal-dow">${d}</div>`).join('');
   const blanks = Array.from({ length: startDow }, () => `<div class="cal-day empty"></div>`).join('');
-
-  let monthDiff = 0;
-  let monthDays = 0;
-  let okCount = 0;
-  let failCount = 0;
-
+  let monthDiff = 0, monthDays = 0, okCount = 0, failCount = 0;
   const cells = Array.from({ length: daysInMonth }, (_, i) => {
-    const dayNum = i + 1;
-    const key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-    const hasRecord = hasDayEntries(key);
-    const kcal = hasRecord ? dayKcal(key) : 0;
-    const isHit = hasRecord && kcal <= state.targetKcal;
+    const dayNum = i + 1, key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`, hasRecord = hasDayEntries(key), kcal = hasRecord ? dayKcal(key) : 0, isHit = hasRecord && kcal <= state.targetKcal;
     let cls = 'cal-day';
     if (key === today) cls += ' today';
-    if (hasRecord) {
-      cls += isHit ? ' ok' : ' warn';
-      monthDiff += (kcal - state.targetKcal);
-      monthDays++;
-      if (isHit) okCount++; else failCount++;
-    }
-    return `<div class="${cls}" title="${key}: ${hasRecord ? kcal + ' kcal' : 'нет данных'}">
-      <span>${dayNum}</span>
-      <span class="cal-kcal">${hasRecord ? kcal : ''}</span>
-    </div>`;
+    if (hasRecord) { cls += isHit ? ' ok' : ' warn'; monthDiff += (kcal - state.targetKcal); monthDays++; if (isHit) okCount++; else failCount++; }
+    return `<div class="${cls}"><span>${dayNum}</span><span class="cal-kcal">${hasRecord ? kcal : ''}</span></div>`;
   }).join('');
-
   document.getElementById('cal-grid').innerHTML = dows + blanks + cells;
-
   const activeKeys = Object.keys(state.days).filter(hasDayEntries);
   const totalDiff = activeKeys.reduce((acc, k) => acc + (dayKcal(k) - state.targetKcal), 0);
-  document.getElementById('cal-balance').innerHTML = `
-    <div class="row sp">
-      <span>Всего за всё время: <strong class="${totalDiff <= 0 ? 'ok' : 'warn'}">${activeKeys.length ? (totalDiff <= 0 ? 'дефицит ' + Math.abs(totalDiff) + ' kcal' : 'профицит +' + totalDiff + ' kcal') : '0 kcal'}</strong></span>
-      <span class="muted">За месяц: ${okCount} ✓ / ${failCount} ✕ (${monthDays} дн)</span>
-    </div>
-    <div class="muted">Баланс месяца: ${monthDays ? (monthDiff <= 0 ? 'дефицит ' + Math.abs(monthDiff) + ' kcal' : 'профицит +' + monthDiff + ' kcal') : '0 kcal'}</div>
-  `;
-
+  document.getElementById('cal-balance').innerHTML = `<div class="row sp"><span>Всего за всё время: <strong class="${totalDiff <= 0 ? 'ok' : 'warn'}">${activeKeys.length ? (totalDiff <= 0 ? 'дефицит ' + Math.abs(totalDiff) + ' kcal' : 'профицит +' + totalDiff + ' kcal') : '0 kcal'}</strong></span><span class="muted">За месяц: ${okCount} ✓ / ${failCount} ✕ (${monthDays} дн)</span></div><div class="muted">Баланс месяца: ${monthDays ? (monthDiff <= 0 ? 'дефицит ' + Math.abs(monthDiff) + ' kcal' : 'профицит +' + monthDiff + ' kcal') : '0 kcal'}</div>`;
   document.getElementById('w-date').value = today;
-  const hist = [...(state.weightHistory || [])]
-    .filter(x => x.date <= today)
-    .sort((a, b) => a.date.localeCompare(b.date));
-
+  const hist = [...(state.weightHistory || [])].filter(x => x.date <= today).sort((a, b) => a.date.localeCompare(b.date));
   const chartEl = document.getElementById('weight-chart');
-  if (hist.length < 2) {
-    chartEl.innerHTML = `<div class="muted" style="padding:24px 8px;text-align:center">Нужно минимум 2 записи веса (текущий: ${hist[0]?.weight ?? state.currentWeight} kg)</div>`;
-  } else {
-    const W = 520, H = 170, padL = 38, padR = 14, padT = 14, padB = 26;
-    const vals = hist.map(h => Number(h.weight));
-    const minV = Math.min(...vals) - 0.5;
-    const maxV = Math.max(...vals) + 0.5;
-    const spanV = Math.max(0.1, maxV - minV);
-    const pts = hist.map((h, i) => {
-      const x = padL + (i / (hist.length - 1)) * (W - padL - padR);
-      const y = padT + (1 - (Number(h.weight) - minV) / spanV) * (H - padT - padB);
-      return { x, y, date: h.date, weight: Number(h.weight) };
-    });
-    const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-    const circles = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#3d4d57"><title>${p.date}: ${p.weight} kg</title></circle>`).join('');
-    chartEl.innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" aria-label="График веса">
-        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#e4e1db" />
-        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#e4e1db" />
-        <text x="4" y="${padT + 4}" font-size="10" fill="#757c82">${maxV.toFixed(1)}</text>
-        <text x="4" y="${H - padB}" font-size="10" fill="#757c82">${minV.toFixed(1)}</text>
-        <text x="${padL}" y="${H - 6}" font-size="10" fill="#757c82">${hist[0].date}</text>
-        <text x="${W - padR}" y="${H - 6}" font-size="10" fill="#757c82" text-anchor="end">${hist[hist.length - 1].date}</text>
-        <polyline fill="none" stroke="#3b6e5c" stroke-width="2.2" points="${poly}" />
-        ${circles}
-      </svg>
-    `;
+  if (hist.length < 2) chartEl.innerHTML = `<div class="muted" style="padding:24px 8px;text-align:center">Нужно минимум 2 записи веса (текущий: ${hist[0]?.weight ?? state.currentWeight} kg)</div>`;
+  else {
+    const W = 520, H = 170, padL = 38, padR = 14, padT = 14, padB = 26, vals = hist.map(h => Number(h.weight)), minV = Math.min(...vals) - 0.5, maxV = Math.max(...vals) + 0.5, spanV = Math.max(0.1, maxV - minV);
+    const pts = hist.map((h, i) => ({ x: padL + (i / (hist.length - 1)) * (W - padL - padR), y: padT + (1 - (Number(h.weight) - minV) / spanV) * (H - padT - padB), date: h.date, weight: Number(h.weight) }));
+    chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#e4e1db" /><line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#e4e1db" /><text x="4" y="${padT + 4}" font-size="10" fill="#757c82">${maxV.toFixed(1)}</text><text x="4" y="${H - padB}" font-size="10" fill="#757c82">${minV.toFixed(1)}</text><polyline fill="none" stroke="#3b6e5c" stroke-width="2.2" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" />${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#3d4d57" />`).join('')}</svg>`;
   }
-
-  document.getElementById('weight-log').innerHTML = [...hist].reverse().map(h =>
-    `<div class="item"><span>${h.date}</span><span><strong>${Number(h.weight).toFixed(1)} kg</strong> <button type="button" onclick="delWeight('${h.date}')">×</button></span></div>`
-  ).join('');
+  document.getElementById('weight-log').innerHTML = [...hist].reverse().map(h => `<div class="item"><span>${h.date}</span><span><strong>${Number(h.weight).toFixed(1)} kg</strong> <button type="button" onclick="delWeight('${h.date}')">×</button></span></div>`).join('');
 }
-
 function renderTagEditorState() {
   const isEdit = Boolean(editingTagOriginal);
-  document.getElementById('tag-editor-title').textContent = isEdit
-    ? `Редактирование тега: #${editingTagOriginal}`
-    : 'Новый тег / продукт';
+  document.getElementById('tag-editor-title').textContent = isEdit ? `Редактирование тега: #${editingTagOriginal}` : 'Новый тег / продукт';
   document.getElementById('add-custom-tag').textContent = isEdit ? 'Сохранить' : '+ Тег';
   document.getElementById('tag-editor-clear').classList.toggle('hidden', !isEdit);
 }
-
 function resetTagEditor() {
   editingTagOriginal = null;
   document.getElementById('custom-tag').value = '';
@@ -730,317 +469,71 @@ function resetTagEditor() {
   document.getElementById('custom-kcal').value = '';
   renderTagEditorState();
 }
-
 function renderPresetChips() {
-  const activeNames = new Set(draftIngs.map(i => i.name.toLowerCase()));
-  const tags = allTags();
+  const activeNames = new Set(draftIngs.map(i => i.name.toLowerCase())), tags = allTags();
   document.getElementById('preset-chips').innerHTML = tags.map(t => {
-    const on = activeNames.has(t.name.toLowerCase());
-    const esc = t.name.replace(/'/g, "\\'");
-    return `<span class="chip-wrap ${on ? 'on' : ''}">
-      <button type="button" class="chip-btn" onclick="toggleTag('${esc}')">#${t.name}</button>
-      <button type="button" class="chip-act" title="Редактировать" onclick="editTag('${esc}')">✎</button>
-      <button type="button" class="chip-act" title="Удалить" onclick="deleteTag('${esc}')">×</button>
-    </span>`;
+    const on = activeNames.has(t.name.toLowerCase()), esc = t.name.replace(/'/g, "\\'");
+    return `<span class="chip-wrap ${on ? 'on' : ''}"><button type="button" class="chip-btn" onclick="toggleTag('${esc}')">#${t.name}</button><button type="button" class="chip-act" onclick="editTag('${esc}')">✎</button><button type="button" class="chip-act" onclick="deleteTag('${esc}')">×</button></span>`;
   }).join('');
   document.getElementById('tag-suggestions').innerHTML = tags.map(t => `<option value="${t.name}"></option>`).join('');
 }
-
 function renderMenu() {
   document.getElementById('cancel-edit').classList.toggle('hidden', !editingRecipeId);
   document.getElementById('save-recipe').textContent = editingRecipeId ? 'Обновить блюдо' : 'Сохранить блюдо';
-  renderPresetChips();
-  renderTagEditorState();
-
-  document.getElementById('ing-list').innerHTML = draftIngs.map((ing, i) => {
-    const ingTotal = Math.round(calcIngKcal(ing));
-    return `
-      <div class="tag-row">
-        <input value="${ing.name}" placeholder="продукт" onchange="draftIngs[${i}].name=this.value.replace(/^#+/,'').trim();renderMenu()" />
-        <input type="number" value="${ing.amount}" onchange="draftIngs[${i}].amount=+this.value;renderMenu()" />
-        <select onchange="draftIngs[${i}].unit=this.value">
-          <option ${ing.unit==='г'?'selected':''}>г</option>
-          <option ${ing.unit==='мл'?'selected':''}>мл</option>
-        </select>
-        <input type="number" value="${ing.kcal100}" placeholder="ккал/100" onchange="draftIngs[${i}].kcal100=+this.value;renderMenu()" />
-        <span class="kcal-sum" id="ing-sum-${i}">${ingTotal} кк</span>
-        <button type="button" onclick="draftIngs.splice(${i},1);renderMenu()">×</button>
-      </div>
-    `;
-  }).join('');
+  renderPresetChips(); renderTagEditorState();
+  document.getElementById('ing-list').innerHTML = draftIngs.map((ing, i) => `<div class="tag-row"><input value="${ing.name}" onchange="draftIngs[${i}].name=this.value.replace(/^#+/,'').trim();renderMenu()" /><input type="number" value="${ing.amount}" onchange="draftIngs[${i}].amount=+this.value;renderMenu()" /><select onchange="draftIngs[${i}].unit=this.value"><option ${ing.unit==='г'?'selected':''}>г</option><option ${ing.unit==='мл'?'selected':''}>мл</option></select><input type="number" value="${ing.kcal100}" onchange="draftIngs[${i}].kcal100=+this.value;renderMenu()" /><span class="kcal-sum" id="ing-sum-${i}">${Math.round(calcIngKcal(ing))} кк</span><button type="button" onclick="draftIngs.splice(${i},1);renderMenu()">×</button></div>`).join('');
   renderTotals();
-
-  document.getElementById('recipes-list').innerHTML = state.recipes.map(r => {
-    const c = calcRecipe(r);
-    const tagsLine = (r.ingredients || []).map(i => `#${i.name}`).join(' ');
-    return `<div class="item">
-      <div>
-        <div><strong>${r.name}</strong> · ${r.servings} порц. · ${Math.round(c.per.kcal)} кк/порц.</div>
-        <div class="muted">${tagsLine}</div>
-      </div>
-      <span class="row">
-        <button onclick="editRecipe('${r.id}')">Ред.</button>
-        <button onclick="delRecipe('${r.id}')">×</button>
-      </span>
-    </div>`;
-  }).join('') || '<div class="muted">нет сохранённых блюд</div>';
-
-  document.getElementById('target-kcal').value = state.targetKcal;
-  document.getElementById('cur-weight').value = state.currentWeight;
-  document.getElementById('goal-weight').value = state.goalWeight;
-  const delta = (state.currentWeight - state.prevWeight).toFixed(1);
-  const remW = (state.currentWeight - state.goalWeight).toFixed(1);
+  document.getElementById('recipes-list').innerHTML = state.recipes.map(r => `<div class="item"><div><div><strong>${r.name}</strong> · ${r.servings} порц. · ${Math.round(calcRecipe(r).per.kcal)} кк/порц.</div><div class="muted">${(r.ingredients || []).map(i => `#${i.name}`).join(' ')}</div></div><span class="row"><button onclick="editRecipe('${r.id}')">Ред.</button><button onclick="delRecipe('${r.id}')">×</button></span></div>`).join('') || '<div class="muted">нет сохранённых блюд</div>';
+  document.getElementById('target-kcal').value = state.targetKcal; document.getElementById('cur-weight').value = state.currentWeight; document.getElementById('goal-weight').value = state.goalWeight;
+  const delta = (state.currentWeight - state.prevWeight).toFixed(1), remW = (state.currentWeight - state.goalWeight).toFixed(1);
   document.getElementById('weight-stats').textContent = `Δ к прошлому: ${delta > 0 ? '+' + delta : delta} kg · осталось до цели: ${remW} kg`;
 }
-
 function renderTotals() {
-  const r = { servings: Number(document.getElementById('r-servings').value) || 1, ingredients: draftIngs };
-  const c = calcRecipe(r);
-  draftIngs.forEach((ing, i) => {
-    const el = document.getElementById('ing-sum-' + i);
-    if (el) el.textContent = `${Math.round(calcIngKcal(ing))} кк`;
-  });
-  document.getElementById('r-totals').textContent =
-    `Всего: ${Math.round(c.total.amt)} г · ${Math.round(c.total.kcal)} кк | 1 порция: ${Math.round(c.per.amt)} г · ${Math.round(c.per.kcal)} кк`;
+  const c = calcRecipe({ servings: Number(document.getElementById('r-servings').value) || 1, ingredients: draftIngs });
+  draftIngs.forEach((ing, i) => { const el = document.getElementById('ing-sum-' + i); if (el) el.textContent = `${Math.round(calcIngKcal(ing))} кк`; });
+  document.getElementById('r-totals').textContent = `Всего: ${Math.round(c.total.amt)} г · ${Math.round(c.total.kcal)} кк | 1 порция: ${Math.round(c.per.amt)} г · ${Math.round(c.per.kcal)} кк`;
 }
-
-window.toggleTag = (name) => {
-  const idx = draftIngs.findIndex(i => i.name.toLowerCase() === name.toLowerCase());
-  if (idx >= 0) {
-    draftIngs.splice(idx, 1);
-  } else {
-    const found = allTags().find(t => t.name.toLowerCase() === name.toLowerCase()) || { name, unit: 'г', kcal100: 0, defaultAmount: 100 };
-    draftIngs.push({ name: found.name, amount: found.defaultAmount || 100, unit: found.unit || 'г', kcal100: found.kcal100 ?? 0, p: 0, f: 0, c: 0 });
-  }
-  renderMenu();
-};
-
-window.editTag = (name) => {
-  const tag = allTags().find(t => t.name.toLowerCase() === name.toLowerCase());
-  if (!tag) return;
-  editingTagOriginal = tag.name;
-  document.getElementById('custom-tag').value = tag.name;
-  document.getElementById('custom-amount').value = tag.defaultAmount || 100;
-  document.getElementById('custom-unit').value = tag.unit || 'г';
-  document.getElementById('custom-kcal').value = tag.kcal100 ?? '';
-  renderTagEditorState();
-  document.getElementById('custom-tag').focus();
-};
-
-window.deleteTag = (name) => {
-  const tag = allTags().find(t => t.name.toLowerCase() === name.toLowerCase());
-  if (!tag) return;
-  if (!confirm(`Удалить тег #${tag.name}?`)) return;
-  if (tag.source === 'base') {
-    state.hiddenTags = [...new Set([...(state.hiddenTags || []), tag.name.toLowerCase()])];
-  } else {
-    state.customTags = (state.customTags || []).filter(t => t.name.toLowerCase() !== tag.name.toLowerCase());
-  }
-  draftIngs = draftIngs.filter(i => i.name.toLowerCase() !== tag.name.toLowerCase());
-  if (editingTagOriginal && editingTagOriginal.toLowerCase() === tag.name.toLowerCase()) {
-    resetTagEditor();
-  }
-  saveState();
-  renderMenu();
-};
-
+window.toggleTag = name => { const idx = draftIngs.findIndex(i => i.name.toLowerCase() === name.toLowerCase()); if (idx >= 0) draftIngs.splice(idx, 1); else { const f = allTags().find(t => t.name.toLowerCase() === name.toLowerCase()) || { name, unit: 'г', kcal100: 0, defaultAmount: 100 }; draftIngs.push({ name: f.name, amount: f.defaultAmount || 100, unit: f.unit || 'г', kcal100: f.kcal100 ?? 0, p: 0, f: 0, c: 0 }); } renderMenu(); };
+window.editTag = name => { const tag = allTags().find(t => t.name.toLowerCase() === name.toLowerCase()); if (!tag) return; editingTagOriginal = tag.name; document.getElementById('custom-tag').value = tag.name; document.getElementById('custom-amount').value = tag.defaultAmount || 100; document.getElementById('custom-unit').value = tag.unit || 'г'; document.getElementById('custom-kcal').value = tag.kcal100 ?? ''; renderTagEditorState(); };
+window.deleteTag = name => { const tag = allTags().find(t => t.name.toLowerCase() === name.toLowerCase()); if (!tag || !confirm(`Удалить тег #${tag.name}?`)) return; if (tag.source === 'base') state.hiddenTags = [...new Set([...(state.hiddenTags || []), tag.name.toLowerCase()])]; else state.customTags = (state.customTags || []).filter(t => t.name.toLowerCase() !== tag.name.toLowerCase()); draftIngs = draftIngs.filter(i => i.name.toLowerCase() !== tag.name.toLowerCase()); if (editingTagOriginal && editingTagOriginal.toLowerCase() === tag.name.toLowerCase()) resetTagEditor(); saveState(); renderMenu(); };
 document.getElementById('tag-editor-clear').onclick = resetTagEditor;
-
-document.getElementById('add-custom-tag').onclick = () => {
-  const raw = document.getElementById('custom-tag').value.replace(/^#+/, '').trim();
-  if (!raw) return;
-  const amount = Number(document.getElementById('custom-amount').value) || 100;
-  const unit = document.getElementById('custom-unit').value || 'г';
-  const kcalInput = Number(document.getElementById('custom-kcal').value);
-  const existing = editingTagOriginal
-    ? allTags().find(t => t.name.toLowerCase() === editingTagOriginal.toLowerCase())
-    : allTags().find(t => t.name.toLowerCase() === raw.toLowerCase());
-  const kcal100 = Number.isFinite(kcalInput) && kcalInput >= 0 ? kcalInput : (existing ? existing.kcal100 : 0);
-
-  if (editingTagOriginal) {
-    const oldLower = editingTagOriginal.toLowerCase();
-    const isBaseOld = BASE_TAGS.some(t => t.name.toLowerCase() === oldLower);
-    if (isBaseOld) {
-      state.hiddenTags = [...new Set([...(state.hiddenTags || []), oldLower])];
-    }
-    state.customTags = (state.customTags || []).filter(
-      t => t.name.toLowerCase() !== oldLower && t.name.toLowerCase() !== raw.toLowerCase()
-    );
-    state.customTags.push({ name: raw, unit, kcal100, defaultAmount: amount });
-    draftIngs = draftIngs.map(i =>
-      i.name.toLowerCase() === oldLower ? { ...i, name: raw, amount, unit, kcal100 } : i
-    );
-    resetTagEditor();
-  } else {
-    if (!existing) {
-      state.customTags = [...(state.customTags || []), { name: raw, unit, kcal100, defaultAmount: amount }];
-    }
-    if (!draftIngs.some(i => i.name.toLowerCase() === raw.toLowerCase())) {
-      draftIngs.push({ name: raw, amount, unit, kcal100, p: 0, f: 0, c: 0 });
-    }
-    resetTagEditor();
-  }
-  saveState();
-  renderMenu();
-};
-
-window.editRecipe = (id) => {
-  const r = state.recipes.find(x => x.id === id);
-  if (!r) return;
-  editingRecipeId = r.id;
-  document.getElementById('r-name').value = r.name;
-  document.getElementById('r-servings').value = r.servings;
-  draftIngs = JSON.parse(JSON.stringify(r.ingredients || []));
-  renderMenu();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-
-document.getElementById('cancel-edit').onclick = () => {
-  editingRecipeId = null;
-  document.getElementById('r-name').value = '';
-  document.getElementById('r-servings').value = 6;
-  draftIngs = JSON.parse(JSON.stringify(defaultState().recipes[0].ingredients));
-  resetTagEditor();
-  renderMenu();
-};
-
-window.addRecipeEntry = (slot, recipeId) => {
-  if (!recipeId) return;
-  const day = ensureDay();
-  day.skipped[slot] = false;
-  day.slots[slot].push({ type: 'recipe', recipeId, mult: 1 });
-  saveState(); renderDay();
-};
-window.toggleSkip = (slot) => {
-  const day = ensureDay();
-  day.skipped[slot] = !day.skipped[slot];
-  if (day.skipped[slot]) day.slots[slot] = [];
-  saveState(); renderDay();
-};
+document.getElementById('add-custom-tag').onclick = () => { const raw = document.getElementById('custom-tag').value.replace(/^#+/, '').trim(); if (!raw) return; const amount = Number(document.getElementById('custom-amount').value) || 100, unit = document.getElementById('custom-unit').value || 'г', kcalInput = Number(document.getElementById('custom-kcal').value); const existing = editingTagOriginal ? allTags().find(t => t.name.toLowerCase() === editingTagOriginal.toLowerCase()) : allTags().find(t => t.name.toLowerCase() === raw.toLowerCase()); const kcal100 = Number.isFinite(kcalInput) && kcalInput >= 0 ? kcalInput : (existing ? existing.kcal100 : 0); if (editingTagOriginal) { const oldLower = editingTagOriginal.toLowerCase(); if (BASE_TAGS.some(t => t.name.toLowerCase() === oldLower)) state.hiddenTags = [...new Set([...(state.hiddenTags || []), oldLower])]; state.customTags = (state.customTags || []).filter(t => t.name.toLowerCase() !== oldLower && t.name.toLowerCase() !== raw.toLowerCase()); state.customTags.push({ name: raw, unit, kcal100, defaultAmount: amount }); draftIngs = draftIngs.map(i => i.name.toLowerCase() === oldLower ? { ...i, name: raw, amount, unit, kcal100 } : i); resetTagEditor(); } else { if (!existing) state.customTags = [...(state.customTags || []), { name: raw, unit, kcal100, defaultAmount: amount }]; if (!draftIngs.some(i => i.name.toLowerCase() === raw.toLowerCase())) draftIngs.push({ name: raw, amount, unit, kcal100, p: 0, f: 0, c: 0 }); resetTagEditor(); } saveState(); renderMenu(); };
+window.editRecipe = id => { const r = state.recipes.find(x => x.id === id); if (!r) return; editingRecipeId = r.id; document.getElementById('r-name').value = r.name; document.getElementById('r-servings').value = r.servings; draftIngs = JSON.parse(JSON.stringify(r.ingredients || [])); renderMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+document.getElementById('cancel-edit').onclick = () => { editingRecipeId = null; document.getElementById('r-name').value = ''; document.getElementById('r-servings').value = 6; draftIngs = JSON.parse(JSON.stringify(defaultState().recipes[0].ingredients)); resetTagEditor(); renderMenu(); };
+window.addRecipeEntry = (slot, recipeId) => { if (!recipeId) return; const day = ensureDay(); day.skipped[slot] = false; day.slots[slot].push({ type: 'recipe', recipeId, mult: 1 }); saveState(); renderDay(); };
+window.toggleSkip = slot => { const day = ensureDay(); day.skipped[slot] = !day.skipped[slot]; if (day.skipped[slot]) day.slots[slot] = []; saveState(); renderDay(); };
 window.delEntry = (slot, idx) => { ensureDay().slots[slot].splice(idx, 1); saveState(); renderDay(); };
-window.addExtraRecipe = (recipeId) => {
-  const r = state.recipes.find(x => x.id === recipeId);
-  if (!r) return;
-  ensureDay().extras.push({ name: r.name, recipeId: r.id, mult: 1, kcal: Math.round(calcRecipe(r).per.kcal) });
-  saveState(); renderDay();
-};
-window.addExtra = () => {
-  const name = document.getElementById('ex-name').value.replace(/^#+/, '').trim() || 'extra';
-  const kcal = Number(document.getElementById('ex-kcal').value) || 0;
-  ensureDay().extras.push({ name, kcal });
-  saveState(); renderDay();
-};
-window.setExtraKcal = (i, val) => {
-  const day = ensureDay();
-  if (!day.extras[i]) return;
-  day.extras[i].kcal = Number(val) || 0;
-  saveState(); renderDay();
-};
-window.delExtra = (i) => { ensureDay().extras.splice(i, 1); saveState(); renderDay(); };
-window.delRecipe = (id) => {
-  state.recipes = state.recipes.filter(r => r.id !== id);
-  if (editingRecipeId === id) editingRecipeId = null;
-  saveState(); renderMenu();
-};
-
-document.getElementById('cal-prev').onclick = () => {
-  calMonth--;
-  if (calMonth < 0) { calMonth = 11; calYear--; }
-  renderStats();
-};
-document.getElementById('cal-next').onclick = () => {
-  calMonth++;
-  if (calMonth > 11) { calMonth = 0; calYear++; }
-  renderStats();
-};
-document.getElementById('cal-target-kcal').onchange = e => {
-  state.targetKcal = Number(e.target.value) || 1650;
-  saveState();
-  renderStats();
-};
-
-document.getElementById('w-add').onclick = () => {
-  const date = document.getElementById('w-date').value;
-  const weight = Number(document.getElementById('w-val').value);
-  if (!date || !Number.isFinite(weight) || weight <= 0) return;
-  const list = (state.weightHistory || []).filter(x => x.date !== date);
-  list.push({ date, weight });
-  list.sort((a, b) => a.date.localeCompare(b.date));
-  state.weightHistory = list;
-  state.prevWeight = state.currentWeight;
-  state.currentWeight = weight;
-  document.getElementById('w-val').value = '';
-  saveState();
-  renderStats();
-};
-window.delWeight = (date) => {
-  state.weightHistory = (state.weightHistory || []).filter(x => x.date !== date);
-  if (state.weightHistory.length) {
-    state.currentWeight = state.weightHistory[state.weightHistory.length - 1].weight;
-  }
-  saveState();
-  renderStats();
-};
-
+window.addExtraRecipe = recipeId => { const r = state.recipes.find(x => x.id === recipeId); if (!r) return; ensureDay().extras.push({ name: r.name, recipeId: r.id, mult: 1, kcal: Math.round(calcRecipe(r).per.kcal) }); saveState(); renderDay(); };
+window.addExtra = () => { const name = document.getElementById('ex-name').value.replace(/^#+/, '').trim() || 'extra'; const kcal = Number(document.getElementById('ex-kcal').value) || 0; ensureDay().extras.push({ name, kcal }); saveState(); renderDay(); };
+window.setExtraKcal = (i, val) => { const day = ensureDay(); if (!day.extras[i]) return; day.extras[i].kcal = Number(val) || 0; saveState(); renderDay(); };
+window.delExtra = i => { ensureDay().extras.splice(i, 1); saveState(); renderDay(); };
+window.delRecipe = id => { state.recipes = state.recipes.filter(r => r.id !== id); if (editingRecipeId === id) editingRecipeId = null; saveState(); renderMenu(); };
+document.getElementById('cal-prev').onclick = () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderStats(); };
+document.getElementById('cal-next').onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderStats(); };
+document.getElementById('cal-target-kcal').onchange = e => { state.targetKcal = Number(e.target.value) || 1650; saveState(); renderStats(); };
+document.getElementById('w-add').onclick = () => { const date = document.getElementById('w-date').value, weight = Number(document.getElementById('w-val').value); if (!date || !Number.isFinite(weight) || weight <= 0) return; const list = (state.weightHistory || []).filter(x => x.date !== date); list.push({ date, weight }); list.sort((a, b) => a.date.localeCompare(b.date)); state.weightHistory = list; state.prevWeight = state.currentWeight; state.currentWeight = weight; document.getElementById('w-val').value = ''; saveState(); renderStats(); };
+window.delWeight = date => { state.weightHistory = (state.weightHistory || []).filter(x => x.date !== date); if (state.weightHistory.length) state.currentWeight = state.weightHistory[state.weightHistory.length - 1].weight; saveState(); renderStats(); };
 document.getElementById('r-servings').oninput = renderTotals;
-document.getElementById('save-recipe').onclick = () => {
-  const name = document.getElementById('r-name').value.trim();
-  if (!name) return;
-  const payload = {
-    id: editingRecipeId || ('r_' + Date.now()),
-    name,
-    servings: Number(document.getElementById('r-servings').value) || 1,
-    ingredients: JSON.parse(JSON.stringify(draftIngs))
-  };
-  if (editingRecipeId) {
-    state.recipes = state.recipes.map(r => r.id === editingRecipeId ? payload : r);
-    editingRecipeId = null;
-  } else {
-    state.recipes.push(payload);
-  }
-  document.getElementById('r-name').value = '';
-  saveState(); renderMenu();
-};
-
+document.getElementById('save-recipe').onclick = () => { const name = document.getElementById('r-name').value.trim(); if (!name) return; const payload = { id: editingRecipeId || ('r_' + Date.now()), name, servings: Number(document.getElementById('r-servings').value) || 1, ingredients: JSON.parse(JSON.stringify(draftIngs)) }; if (editingRecipeId) { state.recipes = state.recipes.map(r => r.id === editingRecipeId ? payload : r); editingRecipeId = null; } else state.recipes.push(payload); document.getElementById('r-name').value = ''; saveState(); renderMenu(); };
 document.getElementById('target-kcal').onchange = e => { state.targetKcal = Number(e.target.value) || 1650; saveState(); renderMenu(); };
-document.getElementById('cur-weight').onchange = e => {
-  state.prevWeight = state.currentWeight;
-  state.currentWeight = Number(e.target.value) || state.currentWeight;
-  saveState(); renderMenu();
-};
+document.getElementById('cur-weight').onchange = e => { state.prevWeight = state.currentWeight; state.currentWeight = Number(e.target.value) || state.currentWeight; saveState(); renderMenu(); };
 document.getElementById('goal-weight').onchange = e => { state.goalWeight = Number(e.target.value) || state.goalWeight; saveState(); renderMenu(); };
-
-document.getElementById('btn-export').onclick = () => {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `menu-tracker-${todayKey()}.json`;
-  a.click();
-};
+document.getElementById('btn-export').onclick = () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `menu-tracker-${todayKey()}.json`; a.click(); };
 document.getElementById('btn-import').onclick = () => document.getElementById('file-import').click();
-document.getElementById('file-import').onchange = async e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  state = { ...defaultState(), ...JSON.parse(await file.text()) };
-  saveState(); renderDay(); renderMenu(); renderStats();
-};
-
-const show = (tab) => {
+document.getElementById('file-import').onchange = async e => { const file = e.target.files[0]; if (!file) return; state = { ...defaultState(), ...JSON.parse(await file.text()) }; saveState(); renderDay(); renderMenu(); renderStats(); };
+const show = tab => {
   document.getElementById('view-day').classList.toggle('hidden', tab !== 'day');
   document.getElementById('view-menu').classList.toggle('hidden', tab !== 'menu');
   document.getElementById('view-stats').classList.toggle('hidden', tab !== 'stats');
   document.getElementById('tab-day').classList.toggle('pri', tab === 'day');
   document.getElementById('tab-menu').classList.toggle('pri', tab === 'menu');
   document.getElementById('tab-stats').classList.toggle('pri', tab === 'stats');
-  if (tab === 'day') renderDay();
-  else if (tab === 'menu') renderMenu();
-  else renderStats();
+  if (tab === 'day') renderDay(); else if (tab === 'menu') renderMenu(); else renderStats();
 };
 document.getElementById('tab-day').onclick = () => show('day');
 document.getElementById('tab-menu').onclick = () => show('menu');
 document.getElementById('tab-stats').onclick = () => show('stats');
-
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
 renderDay();
 </script>
 </body>
