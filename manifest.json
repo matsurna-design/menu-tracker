@@ -1,0 +1,54 @@
+{
+  "targetKcal": 1650,
+  "currentWeight": 80.0,
+  "prevWeight": 80.0,
+  "goalWeight": 75.0,
+  "recipes": [
+    {
+      "id": "menu_chicken_6",
+      "name": "УТРО КУРИЦА",
+      "servings": 6,
+      "ingredients": [
+        { "name": "Куриное филе (малое)", "amount": 900, "unit": "г", "kcal100": 110, "p": 0, "f": 0, "c": 0 },
+        { "name": "Брокколи (зам.)", "amount": 500, "unit": "г", "kcal100": 30, "p": 0, "f": 0, "c": 0 },
+        { "name": "Гречка (сырая)", "amount": 200, "unit": "г", "kcal100": 330, "p": 0, "f": 0, "c": 0 }
+      ]
+    },
+    {
+      "id": "menu_mince_6",
+      "name": "УТРО ФАРШ",
+      "servings": 6,
+      "ingredients": [
+        { "name": "Говяжий фарш (10%)", "amount": 1000, "unit": "г", "kcal100": 176, "p": 0, "f": 0, "c": 0 },
+        { "name": "Брокколи (зам.)", "amount": 500, "unit": "г", "kcal100": 30, "p": 0, "f": 0, "c": 0 },
+        { "name": "Гречка (сырая)", "amount": 200, "unit": "г", "kcal100": 330, "p": 0, "f": 0, "c": 0 }
+      ]
+    },
+    {
+      "id": "menu_nuggets_4",
+      "name": "нагетсы",
+      "servings": 4,
+      "ingredients": [
+        { "name": "Малое филе (зам.)", "amount": 900, "unit": "г", "kcal100": 110, "p": 0, "f": 0, "c": 0 },
+        { "name": "Панко (панировка)", "amount": 60, "unit": "г", "kcal100": 360, "p": 0, "f": 0, "c": 0 },
+        { "name": "Спрей-масло", "amount": 5, "unit": "г", "kcal100": 900, "p": 0, "f": 0, "c": 0 }
+      ]
+    },
+    {
+      "id": "menu_cherry_1",
+      "name": "Черри (4 шт.)",
+      "servings": 1,
+      "ingredients": [
+        { "name": "Черри (4 шт.)", "amount": 80, "unit": "г", "kcal100": 18, "p": 0, "f": 0, "c": 0 }
+      ]
+    },
+    {
+      "id": "menu_fish_1",
+      "name": "рыба",
+      "servings": 1,
+      "ingredients": [
+        { "name": "Рыба (белая, нежирная)", "amount": 445, "unit": "г", "kcal100": 80, "p": 0, "f": 0, "c": 0 }
+      ]
+    }
+  ]
+}
